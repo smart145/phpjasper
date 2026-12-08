@@ -76,7 +76,7 @@ The shipped version is JasperStarter 3.7.0 with JasperReports 6.21.5.
 
 * Compile your reports again from the `.jrxml` files after an update. A `.jasper` file compiled by an older JasperReports version may not load.
 * To install another release, run `bin/update-jasperstarter.sh <version>` (for example `bin/update-jasperstarter.sh 3.7.0`) in a checkout of this repository.
-  In a project that installs PHPJasper with Composer, run `vendor/smart145/phpjasper/bin/update-jasperstarter.sh <version>`. Composer replaces that copy only when it installs a different version of PHPJasper. To go back to the bundled JasperStarter, run `composer reinstall smart145/phpjasper`.
+  In a project that installs PHPJasper with Composer, run `vendor/smart145/phpjasper/bin/update-jasperstarter.sh <version>`. Composer replaces that copy when the version or the commit reference of PHPJasper changes, or when you reinstall the package. To go back to the bundled JasperStarter, run `composer reinstall smart145/phpjasper`.
   The script downloads the release from GitHub and keeps the jar files in `bin/jasperstarter/jdbc` (JDBC drivers and fonts).
 
 ## Installation
