@@ -64,8 +64,12 @@ if [ -e "$target" ]; then
     mv "$target" "${tmp}/previous"
 fi
 if ! mv "$new" "$target"; then
-    if [ -e "${tmp}/previous" ]; then
-        mv "${tmp}/previous" "$target"
+    if [ -e "${tmp}/previous" ] && ! mv "${tmp}/previous" "$target"; then
+        # Do not delete the previous installation with the temporary folder.
+        trap - EXIT
+        echo "error: cannot install in ${target} and cannot restore it;" \
+            "the previous installation is in ${tmp}/previous" >&2
+        exit 1
     fi
     echo "error: cannot install in ${target}; the previous installation is kept" >&2
     exit 1
