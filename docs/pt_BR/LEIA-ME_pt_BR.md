@@ -52,7 +52,7 @@ Apresento para vocês **JasperReports** a melhor solução open source que exist
 ## Requisitos
 
 * PHP 7.2 em diante
-* Java JDK 1.8
+* Java 17 ou superior
 
 ## Opcional
 
@@ -224,7 +224,7 @@ use PHPJasper\PHPJasper;
 
 $input = '/your_input_path/your_report.jasper or .jrxml';   
 $output = '/your_output_path';
-$jdbc_dir = __DIR__ . '/vendor/geekcom/phpjasper/bin/jaspertarter/jdbc';
+$jdbc_dir = __DIR__ . '/vendor/geekcom/phpjasper/bin/jasperstarter/jdbc';
 $options = [
     'format' => ['pdf'],
     'locale' => 'pt_BR',
@@ -318,7 +318,7 @@ Depende da complexidade do seu relatório.
 
 ## Agradecimentos
 
-[Cenote GmbH](http://www.cenote.de/) pelo [JasperStarter](https://bitbucket.org/cenote/jasperstarter/) tool.
+[Cenote GmbH](http://www.cenote.de/) pelo [JasperStarter](https://bitbucket.org/cenote/jasperstarter/) original. O PHPJasper usa o [fork da Smart 145](https://github.com/smart145/jasperstarter).
 
 [JetBrains](https://www.jetbrains.com/) pelo [PhpStorm](https://www.jetbrains.com/phpstorm/) e seu grande apoio.
 

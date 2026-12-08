@@ -2,6 +2,71 @@
 JasperStarter - Running JasperReports from command line
 ========================================================
 
+Release notes - JasperStarter - Version 3.7.0 (smart145 fork)
+-------------------------------------------------------------
+
+** Improvement
+    * Java 17 is now the minimum version. Tested on Java 17 and 21.
+    * JasperReports 6.18.1 -> 6.21.5 (last 6.x release; same JRXML format).
+    * Groovy 3.0.7 -> 4.0.33 (org.apache.groovy). Groovy 3 cannot compile
+      reports on Java 21.
+    * Updated dependencies with known security issues: log4j 2.26.1,
+      commons-io 2.22.0, POI 5.4.1, Batik 1.18, Spring 6.2.3, Rhino 1.7.14,
+      jaxen 1.2.0, Velocity 2.4, Lucene 8.11.2, ICU4J 70.1.
+    * commons-lang 2.6 replaced by commons-lang3 and commons-text.
+    * argparse4j 0.9.0, TestNG 7.12.0, HSQLDB 2.7.4 (test), all Maven
+      plugins updated.
+    * Build moved from Bitbucket Pipelines to GitHub Actions.
+    * Links to the old homepage, forum, reviews, Jira and SourceForge
+      downloads now point to the GitHub repository, issues and releases.
+    * Pull requests are accepted only from authorized collaborators
+      (see CONTRIBUTING.md). Issue forms for bugs, features and questions.
+    * Maven groupId changed from de.cenote to com.smart145. If you use
+      JasperStarter as a Maven dependency, change de.cenote:jasperstarter to
+      com.smart145:jasperstarter. The Java package de.cenote.jasperstarter
+      does not change, so imports need no change.
+
+** Bug
+    * JAS-98 --jdbc-dir and -r (resource) did not work on Java 9 and later
+      (ClassCastException: AppClassLoader cannot be cast to URLClassLoader).
+      Jars and resources are now added to an own class loader, and JDBC
+      drivers are loaded from it.
+
+Release notes - JasperStarter - Version 3.6.2
+---------------------------------------------
+
+** Bug
+    * JAS-161 CVE-2021-44832 in log4j-2.17.0
+
+
+Release notes - JasperStarter - Version 3.6.1
+---------------------------------------------
+
+** Bug
+    * JAS-160 log4j 2.16.0 is vulnerable to CVE-2021-45105
+
+
+Release notes - JasperStarter - Version 3.6.0
+---------------------------------------------
+
+** Bug
+    * CVE-2019-17571 - Included in Log4j 1.2 is a SocketServer class that is
+      vulnerable to deserialization of untrusted data which can be exploited to
+      remotely execute arbitrary code when combined with a deserialization
+      gadget when listening to untrusted network traffic for log data. This
+      affects Log4j versions up to 1.2 up to 1.2.17.
+
+    * [JAS-158] Jasperstarter contains an old log4j-1.2.17 which is affected by CVE-2019-17571
+    * [JAS-146] mvn: Could not resolve dependencies \(...\) from/to jaspersoft.artifactoryonline.com
+    * [JAS-142] Failed to generate qrcode - zxing library missing
+
+** Improvement
+    * [JAS-156] Is JasperStarter vulnerable to CVE-2021-44228
+
+** Task
+    * [JAS-157] Include JasperReports 6.18.1
+
+
 Release notes - JasperStarter - Version 3.5.0
 ---------------------------------------------
 
@@ -359,7 +424,7 @@ JasperStarter is now able to prompt for report parameters.
           jrxml    - compiles implicit
           jrprint  - print, view or export previously filled reports.
         New output type: jrprint. This makes --keep obsolete.
-        New parameter -w writes compiled file to imput dir if jrxml is
+        New parameter -w writes compiled file to input dir if jrxml is
         processed.
         Parameter -t defaults to "none" and can therefore be omited if no
         database is needed.

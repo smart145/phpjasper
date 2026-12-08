@@ -58,7 +58,7 @@ It is recommended using [Jaspersoft Studio](http://community.jaspersoft.com/proj
 ## Requirements
 
 * PHP 7.2 or above
-* Java JDK 1.8
+* Java 17 or later
 
 ## Optional
 
@@ -68,6 +68,15 @@ It is recommended using [Jaspersoft Studio](http://community.jaspersoft.com/proj
 * [Microsoft JDBC Drivers SQL Server
 ](https://docs.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server?view=sql-server-ver15).
 * [Jaspersoft Studio](http://community.jaspersoft.com/project/jaspersoft-studio) (to draw your reports).
+
+## JasperStarter
+
+PHPJasper runs [JasperStarter](https://github.com/smart145/jasperstarter) from `bin/jasperstarter`.
+The shipped version is JasperStarter 3.7.0 with JasperReports 6.21.5.
+
+* Compile your reports again from the `.jrxml` files after an update. A `.jasper` file compiled by an older JasperReports version may not load.
+* To install another release, run `bin/update-jasperstarter.sh <version>` (for example `bin/update-jasperstarter.sh 3.7.0`).
+  The script downloads the release from GitHub and keeps the jar files in `bin/jasperstarter/jdbc` (JDBC drivers and fonts).
 
 ## Installation
 
@@ -233,7 +242,7 @@ use PHPJasper\PHPJasper;
 
 $input = '/your_input_path/your_report.jasper or .jrxml';   
 $output = '/your_output_path';
-$jdbc_dir = __DIR__ . '/vendor/geekcom/phpjasper/bin/jaspertarter/jdbc';
+$jdbc_dir = __DIR__ . '/vendor/geekcom/phpjasper/bin/jasperstarter/jdbc';
 $options = [
     'format' => ['pdf'],
     'locale' => 'en',
@@ -329,7 +338,7 @@ I have a report that generates a *Invoice* with a DB connection, images and mult
 
 ## Thanks
 
-[Cenote GmbH](http://www.cenote.de/) for the [JasperStarter](http://jasperstarter.sourceforge.net/) tool.
+[Cenote GmbH](http://www.cenote.de/) for the original [JasperStarter](https://bitbucket.org/cenote/jasperstarter/) tool. PHPJasper uses the [Smart 145 fork](https://github.com/smart145/jasperstarter).
 
 [JetBrains](https://www.jetbrains.com/) for the [PhpStorm](https://www.jetbrains.com/phpstorm/) and all great tools.
 
