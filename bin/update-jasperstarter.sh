@@ -21,7 +21,24 @@ target="${bin_dir}/${folder}"
 
 # Work in bin/, so that the final moves are renames on the same file system.
 tmp="$(mktemp -d "${bin_dir}/.update-jasperstarter.XXXXXX")"
-trap 'rm -rf "$tmp"' EXIT
+
+# If the script stops after the current installation was moved away and
+# before the new one is in place, put the current installation back.
+# Keep the temporary folder if that is not possible.
+cleanup() {
+    if [ -e "${tmp}/previous" ] && [ ! -e "$target" ]; then
+        if mv "${tmp}/previous" "$target"; then
+            echo "The previous installation is kept in ${target}" >&2
+        else
+            echo "error: cannot restore ${target};" \
+                "the previous installation is in ${tmp}/previous" >&2
+            return
+        fi
+    fi
+    rm -rf "$tmp"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
 
 echo "Downloading ${zip}"
 if ! curl -fsSL --retry 3 -o "${tmp}/${zip}" \
@@ -64,14 +81,8 @@ if [ -e "$target" ]; then
     mv "$target" "${tmp}/previous"
 fi
 if ! mv "$new" "$target"; then
-    if [ -e "${tmp}/previous" ] && ! mv "${tmp}/previous" "$target"; then
-        # Do not delete the previous installation with the temporary folder.
-        trap - EXIT
-        echo "error: cannot install in ${target} and cannot restore it;" \
-            "the previous installation is in ${tmp}/previous" >&2
-        exit 1
-    fi
-    echo "error: cannot install in ${target}; the previous installation is kept" >&2
+    # cleanup restores the previous installation.
+    echo "error: cannot install in ${target}" >&2
     exit 1
 fi
 echo "Installed JasperStarter ${version} in bin/${folder}"
