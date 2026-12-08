@@ -19,7 +19,8 @@ zip="jasperstarter-${version}-bin.zip"
 bin_dir="$(cd "$(dirname "$0")" && pwd)"
 target="${bin_dir}/${folder}"
 
-tmp="$(mktemp -d)"
+# Work in bin/, so that the final moves are renames on the same file system.
+tmp="$(mktemp -d "${bin_dir}/.update-jasperstarter.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
 
 echo "Downloading ${zip}"
@@ -58,8 +59,17 @@ fi
 rm -rf "${new}/docs" "${new}/examples"
 chmod +x "${new}/bin/jasperstarter"
 
-rm -rf "$target"
-mv "$new" "$target"
+# Keep the current installation until the new one is in place.
+if [ -e "$target" ]; then
+    mv "$target" "${tmp}/previous"
+fi
+if ! mv "$new" "$target"; then
+    if [ -e "${tmp}/previous" ]; then
+        mv "${tmp}/previous" "$target"
+    fi
+    echo "error: cannot install in ${target}; the previous installation is kept" >&2
+    exit 1
+fi
 echo "Installed JasperStarter ${version} in bin/${folder}"
 
 if command -v java >/dev/null 2>&1; then
