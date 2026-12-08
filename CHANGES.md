@@ -1,3 +1,14 @@
+Release Notes - PHPJasper - Unreleased
+========================================================
+* Update
+    * JasperStarter 3.7.0 (https://github.com/smart145/jasperstarter) with
+      JasperReports 6.21.5 in bin/jasperstarter
+    * Java 17 or later is now necessary
+    * compile reports again from .jrxml; old .jasper files may not load
+* Improvement
+    * bin/update-jasperstarter.sh installs a JasperStarter release and keeps
+      the JDBC drivers and fonts in bin/jasperstarter/jdbc
+________________________________________________
 Release Notes - PHPJasper - Version 3.3.0
 ========================================================
 * Improvement

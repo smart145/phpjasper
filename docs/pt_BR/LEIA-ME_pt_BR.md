@@ -6,10 +6,10 @@ _Gerador de relatórios PHP_
 
 [![Build Status](https://api.travis-ci.com/PHPJasper/phpjasper.svg?branch=master)](https://app.travis-ci.com/github/PHPJasper/phpjasper)
 [![Coverage Status](https://coveralls.io/repos/github/PHPJasper/phpjasper/badge.svg?branch=master)](https://coveralls.io/github/PHPJasper/phpjasper?branch=master)
-[![Latest Stable Version](https://poser.pugx.org/geekcom/phpjasper/v/stable)](https://packagist.org/packages/geekcom/phpjasper)
+[![Latest Stable Version](https://poser.pugx.org/smart145/phpjasper/v/stable)](https://packagist.org/packages/smart145/phpjasper)
 [![Minimum PHP Version](https://img.shields.io/badge/php-%3E%207.2-blue.svg?style=flat-square)](https://php.net/)
-[![Total Downloads](https://poser.pugx.org/geekcom/phpjasper/downloads)](https://packagist.org/packages/geekcom/phpjasper)
-[![License](https://poser.pugx.org/geekcom/phpjasper/license)](https://packagist.org/packages/geekcom/phpjasper)
+[![Total Downloads](https://poser.pugx.org/smart145/phpjasper/downloads)](https://packagist.org/packages/smart145/phpjasper)
+[![License](https://poser.pugx.org/smart145/phpjasper/license)](https://packagist.org/packages/smart145/phpjasper)
 [![PHPStan](https://img.shields.io/badge/PHPStan-enabled-brightgreen.svg?style=flat)](https://github.com/phpstan/phpstan) 
 
 ### Documentação
@@ -52,7 +52,7 @@ Apresento para vocês **JasperReports** a melhor solução open source que exist
 ## Requisitos
 
 * PHP 7.2 em diante
-* Java JDK 1.8
+* Java 17 ou superior
 
 ## Opcional
 
@@ -67,7 +67,7 @@ Apresento para vocês **JasperReports** a melhor solução open source que exist
 Instale o [Composer](http://getcomposer.org), e rode o comando:
 
 ```
-composer require geekcom/phpjasper
+composer require smart145/phpjasper
 ```
 
 Ou crie um arquivo 'composer.json' e adicione o trecho:
@@ -75,7 +75,7 @@ Ou crie um arquivo 'composer.json' e adicione o trecho:
 ```json
 {
     "require": {
-        "geekcom/phpjasper": "^3.2.0"
+        "smart145/phpjasper": "^3.3"
     }
 }
 ```
@@ -109,7 +109,7 @@ _Ajude-nos escrevendo novos testes, faça um fork_ :)
 
 ### *Hello World* PHPJasper.
 
-Vá para o diretório de exemplos na raiz do repositório (`vendor/geekcom/phpjasper/examples`).
+Vá para o diretório de exemplos na raiz do repositório (`vendor/smart145/phpjasper/examples`).
 Abra o arquivo `hello_world.jrxml` com o JasperStudio ou seu editor favorito  e dê uma olhada no código.
 
 #### Compilando
@@ -124,7 +124,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 use PHPJasper\PHPJasper;
 
-$input = __DIR__ . '/vendor/geekcom/phpjasper/examples/hello_world.jrxml';   
+$input = __DIR__ . '/vendor/smart145/phpjasper/examples/hello_world.jrxml';   
 
 $jasper = new PHPJasper;
 $jasper->compile($input)->execute();
@@ -141,8 +141,8 @@ require __DIR__ . '/vendor/autoload.php';
 
 use PHPJasper\PHPJasper;
 
-$input = __DIR__ . '/vendor/geekcom/phpjasper/examples/hello_world.jasper';  
-$output = __DIR__ . '/vendor/geekcom/phpjasper/examples';    
+$input = __DIR__ . '/vendor/smart145/phpjasper/examples/hello_world.jasper';  
+$output = __DIR__ . '/vendor/smart145/phpjasper/examples';    
 $options = [ 
     'format' => ['pdf', 'rtf'] 
 ];
@@ -168,7 +168,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 use PHPJasper\PHPJasper;
 
-$input = __DIR__ . '/vendor/geekcom/phpjasper/examples/hello_world_params.jrxml';
+$input = __DIR__ . '/vendor/smart145/phpjasper/examples/hello_world_params.jrxml';
 
 $jasper = new PHPJasper;
 $output = $jasper->listParameters($input)->execute();
@@ -224,7 +224,7 @@ use PHPJasper\PHPJasper;
 
 $input = '/your_input_path/your_report.jasper or .jrxml';   
 $output = '/your_output_path';
-$jdbc_dir = __DIR__ . '/vendor/geekcom/phpjasper/bin/jaspertarter/jdbc';
+$jdbc_dir = __DIR__ . '/vendor/smart145/phpjasper/bin/jasperstarter/jdbc';
 $options = [
     'format' => ['pdf'],
     'locale' => 'pt_BR',
@@ -318,7 +318,7 @@ Depende da complexidade do seu relatório.
 
 ## Agradecimentos
 
-[Cenote GmbH](http://www.cenote.de/) pelo [JasperStarter](https://bitbucket.org/cenote/jasperstarter/) tool.
+[Cenote GmbH](http://www.cenote.de/) pelo [JasperStarter](https://bitbucket.org/cenote/jasperstarter/) original. O PHPJasper usa o [fork da Smart 145](https://github.com/smart145/jasperstarter).
 
 [JetBrains](https://www.jetbrains.com/) pelo [PhpStorm](https://www.jetbrains.com/phpstorm/) e seu grande apoio.
 

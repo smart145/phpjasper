@@ -5,7 +5,18 @@ JasperStarter - Running JasperReports from command line
 JasperStarter is an opensource command line launcher and batch compiler for
 [JasperReports][].
 
-The official homepage is [jasperstater.cenote.de][].
+The project homepage is [github.com/smart145/jasperstarter][].
+
+> **Smart 145 fork.** This is a maintained fork of
+> [bitbucket.org/cenote/jasperstarter][], which has not been updated since
+> January 2022. It needs **Java 17 or later** and uses JasperReports 6.21.5.
+> See [CHANGES](https://github.com/smart145/jasperstarter/blob/main/CHANGES) for the differences.
+
+**JasperStarter is not vulnerable to [CVE-2021-44228](https://nvd.nist.gov/vuln/detail/CVE-2021-44228).**
+
+Releases of the original project up to 3.5.0 contain log4j-1.2.17, which is
+affected by [CVE-2019-17571](https://nvd.nist.gov/vuln/detail/CVE-2019-17571).
+This fork uses log4j 2.26.1.
 
 It has the following features:
 
@@ -33,13 +44,13 @@ It has the following features:
 
 Requirements:
 
-  * Java 1.8 or higher
+  * Java 17 or later
   * A JDBC 2.1 driver for your database
 
 
 ### Quickstart
 
-  * Download JasperStarter from [Sourceforge][].
+  * Download JasperStarter from [GitHub Releases][Releases].
   * Extract the distribution archive to any directory on your system.
   * Add the _./bin_ directory of your installation to your searchpath (on
     Windows: invoke setup.exe).
@@ -118,34 +129,21 @@ For upcoming issues see [Issues][]
 
 ### Feedback
 
-Feedback is always welcome! If you have any questions or proposals, don't
-hesitate to write to our [discussion][] forum.
-If you found a bug or you are missing a feature, log into our [Issuetracker][]
-and create a bug or feature request.
+Feedback is always welcome! If you have a question, found a bug or are
+missing a feature, open an issue in the [Issuetracker][].
 
-If you like the software you can write a [review][] :-)
+Pull requests are accepted only from authorized collaborators. See
+[CONTRIBUTING.md](https://github.com/smart145/jasperstarter/blob/main/CONTRIBUTING.md).
 
 
 ### Development
 
-The sourcecode is available at [bitbucket.org/cenote/jasperstarter][], the
-project website is hosted at [Sourceforge][].
+The sourcecode of this fork is available at [github.com/smart145/jasperstarter][].
+The original sourcecode by Cenote GmbH is at [bitbucket.org/cenote/jasperstarter][].
+
+JasperStarter needs a JDK 17 or later to build.
 
 JasperStarter is build with [Maven][]. 
-
-On Linux 64 bit the launch4j-maven-plugin may fail. In this case, may you need the following libs in a 32 bit version:
-
-  * z1
-  * ncurses5
-  * bz2-1.0
-
-Install on Ubuntu 14.04 or above:
-
-    $ sudo apt-get install lib32z1 lib32ncurses5 lib32bz2-1.0
-
-Install on Fedora 27 or above:
-
-    $sudo dnf install ncurses-compat-libs.i686
 
 To get a distribution package run:
 
@@ -159,9 +157,8 @@ or if you build from the current default branch you better use:
 **without having it\'s dependencies in** `../lib` ! See **dev** profile below!
 
 If you want to build the Windows setup.exe, you need to have _nsis_ in your
-search path (works on linux too, you can find a compiled release in the 
-sourceforge download folder _build-tools_ for your convenience)
-an add the **windows-setup** profile to your build:
+search path (works on Linux too, for example `sudo apt-get install nsis`)
+and add the **windows-setup** profile to your build:
 
     $ mvn package -P release,windows-setup
 
@@ -203,7 +200,8 @@ JasperStarter from within your IDE to call up a database based report.
 
 ### License
 
-Copyright 2012-2015 Cenote GmbH.
+Copyright 2012-2022 Cenote GmbH.
+Modifications Copyright 2026 Smart 145.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -217,15 +215,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-[jasperstater.cenote.de]:http://jasperstarter.cenote.de/
+[github.com/smart145/jasperstarter]:https://github.com/smart145/jasperstarter
 [JasperReports]:http://community.jaspersoft.com/project/jasperreports-library
 [Maven]:http://maven.apache.org/
-[Sourceforge]:http://sourceforge.net/projects/jasperstarter/
+[Releases]:https://github.com/smart145/jasperstarter/releases
 [bitbucket.org/cenote/jasperstarter]:http://bitbucket.org/cenote/jasperstarter
-[review]:http://sourceforge.net/projects/jasperstarter/reviews
-[discussion]:http://sourceforge.net/p/jasperstarter/discussion/
-[Issuetracker]:https://cenote-issues.atlassian.net/browse/JAS
-[Usage]:http://jasperstarter.sourceforge.net/usage.html
-[Issues]:https://cenote-issues.atlassian.net/browse/JAS
-[Changes]:changes.html
+[Issuetracker]:https://github.com/smart145/jasperstarter/issues
+[Usage]:https://github.com/smart145/jasperstarter/blob/main/src/site/apt/usage.apt
+[Issues]:https://github.com/smart145/jasperstarter/issues
+[Changes]:https://github.com/smart145/jasperstarter/blob/main/CHANGES
 [jpy]:https://github.com/bcdev/jpy

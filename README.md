@@ -6,10 +6,10 @@ _A PHP Report Generator_
 
 [![Build Status](https://api.travis-ci.com/PHPJasper/phpjasper.svg?branch=master)](https://app.travis-ci.com/github/PHPJasper/phpjasper)
 [![Coverage Status](https://coveralls.io/repos/github/PHPJasper/phpjasper/badge.svg?branch=master)](https://coveralls.io/github/PHPJasper/phpjasper?branch=master)
-[![Latest Stable Version](https://poser.pugx.org/geekcom/phpjasper/v/stable)](https://packagist.org/packages/geekcom/phpjasper)
+[![Latest Stable Version](https://poser.pugx.org/smart145/phpjasper/v/stable)](https://packagist.org/packages/smart145/phpjasper)
 [![Minimum PHP Version](https://img.shields.io/badge/php-%3E%207.2-blue.svg?style=flat-square)](https://php.net/)
-[![Total Downloads](https://poser.pugx.org/geekcom/phpjasper/downloads)](https://packagist.org/packages/geekcom/phpjasper)
-[![License](https://poser.pugx.org/geekcom/phpjasper/license)](https://packagist.org/packages/geekcom/phpjasper)
+[![Total Downloads](https://poser.pugx.org/smart145/phpjasper/downloads)](https://packagist.org/packages/smart145/phpjasper)
+[![License](https://poser.pugx.org/smart145/phpjasper/license)](https://packagist.org/packages/smart145/phpjasper)
 [![PHPStan](https://img.shields.io/badge/PHPStan-enabled-brightgreen.svg?style=flat)](https://github.com/phpstan/phpstan)
 [![All Contributors](https://img.shields.io/badge/all_contributors-12-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
@@ -58,7 +58,7 @@ It is recommended using [Jaspersoft Studio](http://community.jaspersoft.com/proj
 ## Requirements
 
 * PHP 7.2 or above
-* Java JDK 1.8
+* Java 17 or later
 
 ## Optional
 
@@ -69,18 +69,28 @@ It is recommended using [Jaspersoft Studio](http://community.jaspersoft.com/proj
 ](https://docs.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server?view=sql-server-ver15).
 * [Jaspersoft Studio](http://community.jaspersoft.com/project/jaspersoft-studio) (to draw your reports).
 
+## JasperStarter
+
+PHPJasper runs [JasperStarter](https://github.com/smart145/jasperstarter) from `bin/jasperstarter`.
+The shipped version is JasperStarter 3.7.0 with JasperReports 6.21.5.
+
+* Compile your reports again from the `.jrxml` files after an update. A `.jasper` file compiled by an older JasperReports version may not load.
+* To install another release, run `bin/update-jasperstarter.sh <version>` (for example `bin/update-jasperstarter.sh 3.7.0`) in a checkout of this repository.
+  In a project that installs PHPJasper with Composer, run `vendor/smart145/phpjasper/bin/update-jasperstarter.sh <version>`. Composer replaces that copy when the version or the commit reference of PHPJasper changes, or when you reinstall the package. To go back to the bundled JasperStarter, run `composer reinstall smart145/phpjasper`.
+  The script downloads the release from GitHub and keeps the jar files in `bin/jasperstarter/jdbc` (JDBC drivers and fonts).
+
 ## Installation
 
 Install [Composer](http://getcomposer.org) if you don't have it.
 ```
-composer require geekcom/phpjasper
+composer require smart145/phpjasper
 ```
 Or in your file'composer.json' add:
 
 ```json
 {
     "require": {
-        "geekcom/phpjasper": "^3.2.0"
+        "smart145/phpjasper": "^3.3"
     }
 }
 ```
@@ -115,7 +125,7 @@ _Help us writing new tests, make a fork_ :)
 
 ### The *Hello World* example.
 
-Go to the examples directory in the root of the repository (`vendor/geekcom/phpjasper/examples`).
+Go to the examples directory in the root of the repository (`vendor/smart145/phpjasper/examples`).
 Open the `hello_world.jrxml` file with Jaspersoft Studio or with your favorite text editor and take a look at the source code.
 
 #### Compiling
@@ -130,7 +140,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 use PHPJasper\PHPJasper;
 
-$input = __DIR__ . '/vendor/geekcom/phpjasper/examples/hello_world.jrxml';   
+$input = __DIR__ . '/vendor/smart145/phpjasper/examples/hello_world.jrxml';   
 
 $jasper = new PHPJasper;
 $jasper->compile($input)->execute();
@@ -148,8 +158,8 @@ require __DIR__ . '/vendor/autoload.php';
 
 use PHPJasper\PHPJasper;
 
-$input = __DIR__ . '/vendor/geekcom/phpjasper/examples/hello_world.jasper';  
-$output = __DIR__ . '/vendor/geekcom/phpjasper/examples';    
+$input = __DIR__ . '/vendor/smart145/phpjasper/examples/hello_world.jasper';  
+$output = __DIR__ . '/vendor/smart145/phpjasper/examples';    
 $options = [ 
     'format' => ['pdf', 'rtf'] 
 ];
@@ -177,7 +187,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 use PHPJasper\PHPJasper;
 
-$input = __DIR__ . '/vendor/geekcom/phpjasper/examples/hello_world_params.jrxml';
+$input = __DIR__ . '/vendor/smart145/phpjasper/examples/hello_world_params.jrxml';
 
 $jasper = new PHPJasper;
 $output = $jasper->listParameters($input)->execute();
@@ -233,7 +243,7 @@ use PHPJasper\PHPJasper;
 
 $input = '/your_input_path/your_report.jasper or .jrxml';   
 $output = '/your_output_path';
-$jdbc_dir = __DIR__ . '/vendor/geekcom/phpjasper/bin/jaspertarter/jdbc';
+$jdbc_dir = __DIR__ . '/vendor/smart145/phpjasper/bin/jasperstarter/jdbc';
 $options = [
     'format' => ['pdf'],
     'locale' => 'en',
@@ -329,7 +339,7 @@ I have a report that generates a *Invoice* with a DB connection, images and mult
 
 ## Thanks
 
-[Cenote GmbH](http://www.cenote.de/) for the [JasperStarter](http://jasperstarter.sourceforge.net/) tool.
+[Cenote GmbH](http://www.cenote.de/) for the original [JasperStarter](https://bitbucket.org/cenote/jasperstarter/) tool. PHPJasper uses the [Smart 145 fork](https://github.com/smart145/jasperstarter).
 
 [JetBrains](https://www.jetbrains.com/) for the [PhpStorm](https://www.jetbrains.com/phpstorm/) and all great tools.
 
